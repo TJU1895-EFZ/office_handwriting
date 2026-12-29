@@ -145,6 +145,17 @@ git clone https://github.com/path/to/the/repository
 
 
 
+## 增强版宏 handwriting_v2
+
+`export_cn/handwriting_v2.bas` 是在原版宏基础上二次开发的增强版，针对中文版 Office 与含公式的长文档做了优化：
+
+* 单文件即可使用，不再依赖 `FontConfig` 类模块；11 款手写字体全部使用中文名称
+* 字号波动收敛到 1.03~1.11 倍（原版 1.15~1.25），垂直偏移改为 ±1pt 对称抖动，字间距更平稳，适合长篇文档与公式排版
+* 新增横向微缩放（97%~103%）与深蓝黑墨色随机，模拟真实笔触深浅
+* 文件已按 VBA 要求保存为 GBK 编码 + CRLF 换行，导入时不会因编码导致中文字体名乱码
+
+导入方式：`视图 > 宏 > 查看宏 > 创建`，打开 VBA 编辑器后直接导入 `export_cn/handwriting_v2.bas`，执行 `handwriting_v2` 即可。
+
 ## 功能定制
 
 如果需要功能定制，请联系作者 [1182176003@qq.com](1182176003@qq.com)
