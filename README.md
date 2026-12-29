@@ -24,6 +24,7 @@
   </p>
 </p>
 
+> 本项目 Fork 自 [DaviesGit/office_handwriting](https://github.com/DaviesGit/office_handwriting)，保留原版宏，并新增了面向中文版 Office 与长公式文档的增强版宏 `handwriting_v2`。
 
 
 <!-- TABLE OF CONTENTS -->
@@ -35,6 +36,7 @@
   * [Prerequisites](#prerequisites)
   * [Installation](#installation)
 * [Usage](#usage)
+* [增强版宏 handwriting_v2](#增强版宏-handwriting_v2)
 * [功能定制](#功能定制)
 * [Roadmap](#roadmap)
 * [Contributing](#contributing)
@@ -97,10 +99,12 @@
 
 1. Clone the repo
 ```sh
-git clone https://github.com/path/to/the/repository
+git clone https://github.com/TJU1895-EFZ/office_handwriting.git
 ```
 
 2. 安装`handwriting_font_config`文件夹内的所有字体。
+
+   > 若使用增强版 `handwriting_v2`，无需第 4、6、7 步的类模块配置，直接看[增强版宏](#增强版宏-handwriting_v2)。
 3. 打开`word`选择`视图`>`宏`>`查看宏`
 
 ![result00](readme_images/result00.png)
@@ -147,14 +151,31 @@ git clone https://github.com/path/to/the/repository
 
 ## 增强版宏 handwriting_v2
 
-`export_cn/handwriting_v2.bas` 是在原版宏基础上二次开发的增强版，针对中文版 Office 与含公式的长文档做了优化：
+`export_cn/handwriting_v2.bas` 是在原版宏基础上二次开发的增强版，针对中文版 Office 与含 Word 原生公式（OMML）的长文档做了优化。
 
-* 单文件即可使用，不再依赖 `FontConfig` 类模块；11 款手写字体全部使用中文名称
-* 字号波动收敛到 1.03~1.11 倍（原版 1.15~1.25），垂直偏移改为 ±1pt 对称抖动，字间距更平稳，适合长篇文档与公式排版
-* 新增横向微缩放（97%~103%）与深蓝黑墨色随机，模拟真实笔触深浅
-* 文件已按 VBA 要求保存为 GBK 编码 + CRLF 换行，导入时不会因编码导致中文字体名乱码
+### 与原版对比
 
-导入方式：`视图 > 宏 > 查看宏 > 创建`，打开 VBA 编辑器后直接导入 `export_cn/handwriting_v2.bas`，执行 `handwriting_v2` 即可。
+| 项目 | 原版 `handwriting.bas` | 增强版 `handwriting_v2.bas` |
+| --- | --- | --- |
+| 模块依赖 | 需同时导入 `FontConfig` 类模块 | 单文件、定长数组，无需类模块 |
+| 字体名称 | 英文版用 TTF 英文名，中文版用中文名 | 11 款统一中文名称（仅 `BoLeYaYati` 例外） |
+| 字号波动 | 1.15~1.25 倍，忽大忽小 | 1.03~1.11 倍，更平稳 |
+| 垂直偏移 | 单向负偏移（字整体下沉） | ±1pt 对称抖动 |
+| 字间距 | -3 ~ +1.75pt 大跨度 | 收敛到 0.1 ~ 0.35pt |
+| 横向缩放 | 无 | 97%~103% 随机微缩放 |
+| 字体颜色 | 纯黑 | RGB(30~39, 33~42, 50~59) 深蓝黑墨水随机 |
+| 适用场景 | 短句、标题、签名，手写差异感强 | 长篇作业、含公式文档，更像自然笔迹 |
+
+### 使用方法
+
+1. 先安装 `handwriting_font_config` 文件夹内全部字体。
+2. 在 Word 中打开 `视图 > 宏 > 查看宏`，任意创建一个宏进入 VBA 编辑器。
+3. 直接导入 `export_cn/handwriting_v2.bas`（文件 > 导入文件），无需再建 `FontConfig` 类模块。
+4. 回到文档，运行 `handwriting_v2`。
+
+> **编码说明**：VBA 编辑器按系统 ANSI 读取 `.bas` 文件，因此该文件保存为 **GBK + CRLF**。若自行修改后以 UTF-8 保存，中文字体名会乱码，请转回 GBK 再导入。
+
+> **排版提示**：手写体本身行高较大，长文档转换后页数可能增加约 40%~60%；如追求紧凑排版，可适当收紧行距与段前段后间距。
 
 ## 功能定制
 
@@ -166,7 +187,7 @@ git clone https://github.com/path/to/the/repository
 <!-- ROADMAP -->
 ## Roadmap
 
-See the [open issues](https://example.com) for a list of proposed features (and known issues).
+See the [open issues](https://github.com/TJU1895-EFZ/office_handwriting/issues) for proposed features and known issues.
 
 
 
@@ -197,7 +218,9 @@ Davies - [@qq](1182176003) - 1182176003
 
 Davies - [@email](1182176003@qq.com) - 1182176003@qq.com
 
-Project Link: [https://example.com](https://example.com)
+Upstream: [DaviesGit/office_handwriting](https://github.com/DaviesGit/office_handwriting)
+
+This Fork: [TJU1895-EFZ/office_handwriting](https://github.com/TJU1895-EFZ/office_handwriting)
 
 
 
